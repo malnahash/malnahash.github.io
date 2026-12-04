@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @font-face { font-family: "IBM Plex Sans"; src: url("assets/fonts/IBMPlexSans-var.woff2") format("woff2"); font-weight: 100 700; }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden;
+    background: #0D1320; color: #E8EEF6;
+    font-family: "IBM Plex Sans", sans-serif;
+    display: flex; align-items: center; gap: 64px; padding: 0 90px;
+  }
+  img { width: 260px; height: 260px; border-radius: 50%; object-fit: cover; border: 3px solid #24344F; flex: none; }
+  h1 { font-size: 68px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.05; }
+  .lede { font-size: 27px; line-height: 1.4; color: #C9D4E2; margin: 18px 0 30px; max-width: 700px; }
+  ul { list-style: none; padding: 0; display: grid; gap: 12px; }
+  li { font-size: 22px; color: #9AA8BC; padding-left: 26px; position: relative; }
+  li::before { content: ""; position: absolute; left: 0; top: 10px; width: 12px; height: 12px; border-radius: 3px; background: #5AA9F0; }
+  li:nth-child(2)::before { background: #F0B45C; }
+  li:nth-child(3)::before { background: #57C99A; }
+  li b { color: #E8EEF6; font-weight: 600; }
+</style>
+</head>
+<body>
+  <img src="assets/mohammad.jpg" alt="">
+  <div>
+    <h1>Mohammad Alnahash</h1>
+    <p class="lede">Data Science student specializing in automation, business intelligence, and machine learning.</p>
+    <ul>
+      <li><b>Data Science &amp; Digital Transformation Intern</b>, Saudi Aramco</li>
+      <li><b>Founder</b>, VINRecordHub</li>
+      <li><b>President</b>, Saudi Student Association, University of Arizona</li>
+    </ul>
+  </div>
+</body>
+</html>
