@@ -417,21 +417,22 @@
               </svg>
             </figure>
             <div class="card-body">
-              <p class="tag">Capstone research, in progress</p>
+              <p class="tag">Capstone research, University of Arizona</p>
               <h3>Self-Evolving Neural Networks</h3>
-              <p class="sum">An evolutionary search guided by machine-learning predictors, built to find neural networks that are accurate, robust to attacks, and cheap to run, with fewer evaluations.</p>
+              <p class="sum">An evolutionary search guided by a machine-learning predictor that finds neural networks that are accurate, robust to attacks, and cheap to run, with fewer evaluations.</p>
               <ul class="metrics">
-                <li><strong>6,466</strong> unique architectures</li>
-                <li><strong>3</strong> objectives: accuracy, robustness, cost</li>
+                <li><strong>Up to 45%</strong> fewer evaluations</li>
+                <li><strong>1.6–2.5×</strong> more best trade-offs found</li>
               </ul>
-              <p class="stack"><span>Python</span><span>NATS-Bench</span><span>XGBoost</span><span>scikit-learn</span></p>
+              <p class="stack"><span>Python</span><span>NAS-Bench-201</span><span>XGBoost</span><span>scikit-learn</span></p>
               <div class="card-foot">
+                <a class="ext" href="assets/Self-Evolving_Neural_Networks_slides.pdf">Full slides (PDF)<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
                 <details class="how">
                   <summary>How it works</summary>
                   <ul>
-                    <li>Random Forest, XGBoost, and MLP predictors estimate each design’s accuracy and robustness, so only promising designs get evaluated.</li>
-                    <li>Robustness comes from Jung et al.’s benchmark: accuracy under 4 adversarial attacks and 15 image corruptions for every design.</li>
-                    <li>Compared with random search and regular evolution over 200 evaluations per run and 20 seeds, using Wilcoxon signed-rank tests.</li>
+                    <li>Each generation breeds 200 candidate designs; an XGBoost predictor, chosen over a random forest and an MLP, ranks them and only the top 10 are evaluated.</li>
+                    <li>Three goals at once: clean accuracy, accuracy under a PGD attack (from Jung et al.’s robustness benchmark), and computing cost, using NSGA-II selection.</li>
+                    <li>360 simulated searches with 20 paired runs per method: 45% fewer evaluations on CIFAR, 5% on ImageNet16-120, tested with Wilcoxon signed-rank and Holm correction.</li>
                   </ul>
                 </details>
               </div>
