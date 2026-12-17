@@ -426,13 +426,14 @@
               </ul>
               <p class="stack"><span>Python</span><span>NAS-Bench-201</span><span>XGBoost</span><span>scikit-learn</span></p>
               <div class="card-foot">
+                <a class="ext" href="assets/Self-Evolving_Neural_Networks_report.pdf">Final report (PDF)<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
                 <a class="ext" href="assets/Self-Evolving_Neural_Networks_slides.pdf">Full slides (PDF)<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
                 <details class="how">
                   <summary>How it works</summary>
                   <ul>
-                    <li>Each generation breeds 200 candidate designs; an XGBoost predictor, chosen over a random forest and an MLP, ranks them and only the top 10 are evaluated.</li>
-                    <li>Three goals at once: clean accuracy, accuracy under a PGD attack (from Jung et al.’s robustness benchmark), and computing cost, using NSGA-II selection.</li>
-                    <li>360 simulated searches with 20 paired runs per method: 45% fewer evaluations on CIFAR, 5% on ImageNet16-120, tested with Wilcoxon signed-rank and Holm correction.</li>
+                    <li>Each round breeds 200 candidate designs; an XGBoost predictor ranks them and only the top 10 are evaluated, scored on clean accuracy, accuracy under a PGD attack, and computing cost with NSGA-II selection.</li>
+                    <li>Accuracy does not buy robustness: across 6,466 networks, none of the 50 most accurate are among the 50 most robust, and robustness is much harder to predict (Kendall’s tau 0.47 vs 0.75 for accuracy).</li>
+                    <li>Over 360 searches, ML-guided evolution needed 45% fewer evaluations on CIFAR-10 and CIFAR-100 and 5% on ImageNet16-120 (Wilcoxon, Holm-corrected). The predictor does most of the work; evolution adds a little on top.</li>
                   </ul>
                 </details>
               </div>
